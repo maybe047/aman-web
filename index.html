@@ -9,6 +9,16 @@
     body[dir="rtl"] {
       text-align: right;
     }
+    .modal-content textarea.url-input {
+      resize: vertical;
+      min-height: 90px;
+      font-family: inherit;
+    }
+    .support-divider {
+      border: none;
+      border-top: 1px solid #F0E4EC;
+      margin: 18px 0;
+    }
   </style>
 </head>
 <body id="body-content">
@@ -20,7 +30,7 @@
       <ul class="nav-links" style="list-style: none; display: flex; gap: 15px; margin: 0; padding: 0; align-items: center;">
         <li><a href="index.html" class="nav-home" style="text-decoration: none; color: #333; font-size: 14px;">Home</a></li>
         <li><a href="safety.html" class="nav-safety" style="text-decoration: none; color: #333; font-size: 14px;">Safety Center</a></li>
-        <li><a href="checker.html" class="nav-checker" style="text-decoration: none; color: #333; font-size: 14px;">Line Checker</a></li>
+        <li><a href="checker.html" class="nav-checker" style="text-decoration: none; color: #333; font-size: 14px;">Link Checker</a></li>
         <li><a href="quiz.html" class="nav-quiz" style="text-decoration: none; color: #333; font-size: 14px;">Quiz</a></li>
         <li><a href="about.html" class="nav-about" style="text-decoration: none; color: #333; font-size: 14px;">About</a></li>
         <li><span id="lang-btn" class="lang-switch" style="background: #D9536E; color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; cursor: pointer; font-weight: bold;">AR | EN</span></li>
@@ -35,7 +45,7 @@
       <a href="checker.html" style="text-decoration: none;"><button id="hero-btn" class="btn-pink">Check a Link</button></a>
     </section>
 
-    <!-- 7 Features Cards (تم تضمين كارد المحاكي هنا) -->
+    <!-- 7 Features Cards -->
     <section class="cards-grid">
       <a href="quiz.html" style="text-decoration: none; color: inherit;">
         <div class="card pink">
@@ -61,13 +71,12 @@
         </div>
       </a>
 
-      <a href="support.html" style="text-decoration: none; color: inherit;">
-        <div class="card pink">
-          <div class="card-icon">🆘</div>
-          <h3 class="card4-title">Help & Support</h3>
-          <p class="card4-desc">Get help and guidance</p>
-        </div>
-      </a>
+      <!-- كارد المساعدة والدعم يفتح نافذة التواصل المباشر -->
+      <div class="card pink open-support-trigger" style="cursor: pointer;">
+        <div class="card-icon">🆘</div>
+        <h3 class="card4-title">Help & Support</h3>
+        <p class="card4-desc">Contact us & get guidance</p>
+      </div>
 
       <a href="library.html" style="text-decoration: none; color: inherit;">
         <div class="card purple">
@@ -104,17 +113,17 @@
     </section>
 
     <section class="cards-grid">
-      <div class="card pink">
+      <div class="card pink open-support-trigger" style="cursor: pointer;">
         <div class="card-icon">💗</div>
         <h3 class="feat1-title">Real Support</h3>
-        <p class="feat1-desc">Helpful advice when needed.</p>
+        <p class="feat1-desc">Direct contact & helpful advice.</p>
       </div>
-      <div class="card purple">
+      <div class="card purple" id="card-learn-trigger" style="cursor: pointer;">
         <div class="card-icon">📖</div>
         <h3 class="feat2-title">Easy Learning</h3>
         <p class="feat2-desc">Simple cybersecurity guidance.</p>
       </div>
-      <div class="card pink">
+      <div class="card pink" id="card-protect-trigger" style="cursor: pointer;">
         <div class="card-icon">🛡️</div>
         <h3 class="feat3-title">Stay Protected</h3>
         <p class="feat3-desc">Learn how to stay safe online.</p>
@@ -174,7 +183,7 @@
       <div class="tip-item">
         <div>
           <h4 class="tip1-title">Use Strong Passwords</h4>
-          <p class="tip1-desc">Create habits make a big difference.</p>
+          <p class="tip1-desc">Strong passwords protect your accounts.</p>
         </div>
         <div class="card-icon" style="margin: 0;">🔒</div>
       </div>
@@ -213,7 +222,7 @@
           <ul>
             <li><a href="quiz.html" class="f-quiz">Cyber Quiz</a></li>
             <li><a href="about.html" class="f-about">About Us</a></li>
-            <li><a href="support.html" class="f-support">Help & Support</a></li>
+            <li><a href="#" class="f-support open-support-trigger">Help & Support</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -232,7 +241,76 @@
 
   </div>
 
-  <!-- سكربت الترجمة الثابت والمربوط بذاكرة المتصفح -->
+  <!-- الواجهات المنبثقة (Modals) الخاصة بالكاردات -->
+  <div id="modal-protect" class="modal-overlay">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>ابق محمياً أونلاين</h2>
+      <p>أبرز الخطوات للحفاظ على أمانك:</p>
+      <ul class="modal-list">
+        <li>لا تشارك كلمات المرور أو رموز التحقق (OTP) مع أي شخص نهائياً.</li>
+        <li>تجنب النقر على الروابط الوهمية أو الرسائل مجهولة المصدر.</li>
+        <li>فعّل التحقق بخطوتين (Two-Factor Authentication) على كافة حساباتك الشخصية.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="modal-learn" class="modal-overlay">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>تعلم سهل للأمان الرقمي</h2>
+      <p>أدوات وخطوات مبسطة لحماية حساباتك:</p>
+      <ul class="modal-list">
+        <li>استخدم كلمات مرور قوية تتكون من حروف وأرقام ورموز.</li>
+        <li>افحص الروابط المشبوهة قبل فتحها باستخدام الأدوات المخصصة.</li>
+        <li>حافظ على تحديث تطبيقاتك ونظام التشغيل باستمرار.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- نافذة المساعدة والدعم والتواصل المباشر عبر Formspree -->
+  <div id="modal-support" class="modal-overlay">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>المساعدة والدعم المباشر</h2>
+      <p>نحن هنا لمساعدتك! أرسل استفسارك أو أبلغ عن أي رابط مشبوه وسيصلك الرد على بريدك:</p>
+
+      <form id="supportForm" action="https://formspree.io/f/xjywqapr" method="POST">
+        <div class="input-group">
+          <label for="userName">الاسم</label>
+          <input type="text" id="userName" name="name" class="url-input" placeholder="اكتب اسمك هنا" required>
+        </div>
+
+        <div class="input-group">
+          <label for="userEmail">البريد الإلكتروني</label>
+          <input type="email" id="userEmail" name="email" class="url-input" placeholder="name@example.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="userMessage">رسالتك أو استفسارك</label>
+          <textarea id="userMessage" name="message" class="url-input" rows="4" placeholder="اشرح لنا كيف يمكننا مساعدتك..." required></textarea>
+        </div>
+
+        <button type="submit" id="supportSubmitBtn" class="btn-pink" style="width: 100%;">إرسال الرسالة</button>
+      </form>
+
+      <div id="supportSuccessMsg" style="display: none; margin-top: 15px; padding: 12px; background: #F7EBEF; border-radius: 10px; color: #64445C; font-weight: 600; text-align: center;">
+        تم إرسال رسالتك بنجاح! ستصل إلى فريق أمان وسيتم الرد عليك في أقرب وقت.
+      </div>
+
+      <div id="supportErrorMsg" style="display: none; margin-top: 15px; color: #b91c1c; font-weight: 600; text-align: center;">
+        عذراً، حدثت مشكلة أثناء الإرسال. يرجى المحاولة مرة أخرى.
+      </div>
+
+      <hr class="support-divider">
+      <ul class="modal-list" style="font-size: 13px;">
+        <li>احصل على إرشادات سرية وفورية لحل مشاكل الاختراق.</li>
+        <li>تواصل مع الجهات الرسمية المختصة بمكافحة الجرائم الإلكترونية عند الطوارئ.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- سكربت الترجمة والتفاعل والنموذج -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const langBtn = document.getElementById("lang-btn");
@@ -243,7 +321,7 @@
       function applyLanguage(lang) {
         if (lang === "ar") {
           htmlRoot.setAttribute("dir", "rtl");
-          if(langBtn) langBtn.innerText = "EN | AR";
+          if (langBtn) langBtn.innerText = "EN | AR";
 
           document.querySelector(".nav-home").innerText = "الرئيسية";
           document.querySelector(".nav-safety").innerText = "مركز الأمان";
@@ -265,7 +343,7 @@
           document.querySelector(".card3-desc").innerText = "افحص الروابط المشبوهة";
 
           document.querySelector(".card4-title").innerText = "المساعدة والدعم";
-          document.querySelector(".card4-desc").innerText = "احصل على المساعدة والإرشاد";
+          document.querySelector(".card4-desc").innerText = "تواصل معنا واحصل على الإرشاد";
 
           document.querySelector(".card5-title").innerText = "المكتبة الرقمية";
           document.querySelector(".card5-desc").innerText = "تعلم أسس الأمان الرقمي";
@@ -279,8 +357,8 @@
           document.getElementById("why-title").innerText = "لماذا تختار أمان؟";
           document.getElementById("why-desc").innerText = "أدوات بسيطة وإرشادات واضحة لحمايتك على الإنترنت.";
 
-          document.querySelector(".feat1-title").innerText = "دعم حقيقي";
-          document.querySelector(".feat1-desc").innerText = "نصائح مفيدة وقت الحاجة.";
+          document.querySelector(".feat1-title").innerText = "دعم وتواصل مباشر";
+          document.querySelector(".feat1-desc").innerText = "تواصل معنا وقت الحاجة.";
 
           document.querySelector(".feat2-title").innerText = "تعلم سهل";
           document.querySelector(".feat2-desc").innerText = "إرشادات سيبرانية مبسطة.";
@@ -337,11 +415,11 @@
         } else {
           currentLang = "en";
           htmlRoot.setAttribute("dir", "ltr");
-          langBtn.innerText = "AR | EN";
+          if (langBtn) langBtn.innerText = "AR | EN";
 
           document.querySelector(".nav-home").innerText = "Home";
           document.querySelector(".nav-safety").innerText = "Safety Center";
-          document.querySelector(".nav-checker").innerText = "Line Checker";
+          document.querySelector(".nav-checker").innerText = "Link Checker";
           document.querySelector(".nav-quiz").innerText = "Quiz";
           document.querySelector(".nav-about").innerText = "About";
 
@@ -359,7 +437,7 @@
           document.querySelector(".card3-desc").innerText = "Check suspicious links";
 
           document.querySelector(".card4-title").innerText = "Help & Support";
-          document.querySelector(".card4-desc").innerText = "Get help and guidance";
+          document.querySelector(".card4-desc").innerText = "Contact us & get guidance";
 
           document.querySelector(".card5-title").innerText = "Cyber Library";
           document.querySelector(".card5-desc").innerText = "Learn digital safety";
@@ -374,7 +452,7 @@
           document.getElementById("why-desc").innerText = "Simple tools and helpful guidance to keep you safe online.";
 
           document.querySelector(".feat1-title").innerText = "Real Support";
-          document.querySelector(".feat1-desc").innerText = "Helpful advice when needed.";
+          document.querySelector(".feat1-desc").innerText = "Direct contact & helpful advice.";
 
           document.querySelector(".feat2-title").innerText = "Easy Learning";
           document.querySelector(".feat2-desc").innerText = "Simple cybersecurity guidance.";
@@ -399,12 +477,11 @@
           document.getElementById("url-label").innerText = "Enter your URL";
           document.getElementById("box-btn").innerText = "Check Link";
 
-          document.getElementById("tips-title").innerText, "Stay Safe Online";
           document.getElementById("tips-title").innerText = "Stay Safe Online";
           document.getElementById("tips-desc").innerText = "Small habits make a big difference.";
 
           document.querySelector(".tip1-title").innerText = "Use Strong Passwords";
-          document.querySelector(".tip1-desc").innerText = "Create habits make a big difference.";
+          document.querySelector(".tip1-desc").innerText = "Strong passwords protect your accounts.";
 
           document.querySelector(".tip2-title").innerText = "Protect Your Privacy";
           document.querySelector(".tip2-desc").innerText = "Think before sharing personal information.";
@@ -433,80 +510,94 @@
 
       applyLanguage(currentLang);
 
-      if(langBtn) {
+      if (langBtn) {
         langBtn.addEventListener("click", function () {
           currentLang = (currentLang === "en") ? "ar" : "en";
           localStorage.setItem("aman_lang", currentLang);
           applyLanguage(currentLang);
         });
       }
-    });
-  </script>
-  <!-- الواجهات المنبثقة (Modals) الخاصة بالكاردات -->
-<div id="modal-protect" class="modal-overlay">
-  <div class="modal-content">
-    <span class="close-btn">&times;</span>
-    <h2>ابق محمياً أونلاين</h2>
-    <p>أبرز الخطوات للحفاظ على أمانك:</p>
-    <ul class="modal-list">
-      <li>لا تشارك كلمات المرور أو رموز التحقق (OTP) مع أي شخص نهائياً.</li>
-      <li>تجنب النقر على الروابط الوهمية أو الرسائل مجهولة المصدر.</li>
-      <li>فعّل التحقق بخطوتين (Two-Factor Authentication) على كافة حساباتك الشخصية.</li>
-    </ul>
-  </div>
-</div>
 
-<div id="modal-learn" class="modal-overlay">
-  <div class="modal-content">
-    <span class="close-btn">&times;</span>
-    <h2>تعلم سهل للأمان الرقمي</h2>
-    <p>أدوات وخطوات مبسطة لحماية حساباتك:</p>
-    <ul class="modal-list">
-      <li>استخدم كلمات مرور قوية تتكون من حروف وأرقام ورموز.</li>
-      <li>افحص الروابط المشبوهة قبل فتحها باستخدام الأدوات المخصصة.</li>
-      <li>حافظ على تحديث تطبيقاتك ونظام التشغيل باستمرار.</li>
-    </ul>
-  </div>
-</div>
+      // تشغيل النوافذ المنبثقة (Modals) بشكل دقيق لكل كارد
+      const modalSupport = document.getElementById("modal-support");
+      const modalLearn = document.getElementById("modal-learn");
+      const modalProtect = document.getElementById("modal-protect");
 
-<div id="modal-support" class="modal-overlay">
-  <div class="modal-content">
-    <span class="close-btn">&times;</span>
-    <h2>دعم حقيقي ومساعدة فورية</h2>
-    <p>نحن هنا لمساعدتك في حال واجهت أي تهديد أو ابتزاز:</p>
-    <ul class="modal-list">
-      <li>احصل على إرشادات سرية وفورية لحل مشاكل الاختراق.</li>
-      <li>طرق التواصل مع الجهات الرسمية المختصة بمكافحة الجرائم الإلكترونية.</li>
-      <li>نصائح ودعم نفسي لحل الأزمات الرقمية بحكمة وأمان.</li>
-    </ul>
-  </div>
-</div>
-
-<!-- كود الجافاسكريبت لربط النوافذ بالكاردات -->
-<script>
-  const cards = document.querySelectorAll('.cards-grid .card');
-  const modals = document.querySelectorAll('.modal-overlay');
-
-  cards.forEach((card, index) => {
-    if (modals[index]) {
-      card.addEventListener('click', () => {
-        modals[index].style.display = 'flex';
+      document.querySelectorAll(".open-support-trigger").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (modalSupport) modalSupport.style.display = "flex";
+        });
       });
-    }
-  });
 
-  modals.forEach((modal) => {
-    const closeBtn = modal.querySelector('.close-btn');
-    closeBtn.addEventListener('click', () => {
-      modal.style.display = 'none';
-    });
-    window.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.style.display = 'none';
+      const cardLearn = document.getElementById("card-learn-trigger");
+      if (cardLearn && modalLearn) {
+        cardLearn.addEventListener("click", () => {
+          modalLearn.style.display = "flex";
+        });
+      }
+
+      const cardProtect = document.getElementById("card-protect-trigger");
+      if (cardProtect && modalProtect) {
+        cardProtect.addEventListener("click", () => {
+          modalProtect.style.display = "flex";
+        });
+      }
+
+      document.querySelectorAll(".modal-overlay").forEach((modal) => {
+        const closeBtn = modal.querySelector(".close-btn");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => {
+            modal.style.display = "none";
+          });
+        }
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      });
+
+      // إرسال نموذج التواصل عبر Formspree
+      const supportForm = document.getElementById("supportForm");
+      if (supportForm) {
+        supportForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const submitBtn = document.getElementById("supportSubmitBtn");
+          const successMsg = document.getElementById("supportSuccessMsg");
+          const errorMsg = document.getElementById("supportErrorMsg");
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "جاري الإرسال...";
+          errorMsg.style.display = "none";
+
+          try {
+            const response = await fetch(supportForm.action, {
+              method: "POST",
+              body: new FormData(supportForm),
+              headers: {
+                "Accept": "application/json"
+              }
+            });
+
+            if (response.ok) {
+              supportForm.reset();
+              supportForm.style.display = "none";
+              successMsg.style.display = "block";
+            } else {
+              errorMsg.style.display = "block";
+            }
+          } catch (error) {
+            errorMsg.style.display = "block";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "إرسال الرسالة";
+          }
+        });
       }
     });
-  });
-</script>
+  </script>
 
 </body>
 </html>
