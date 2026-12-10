@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMAN | فحص وتنظيف البيانات الوصفية للصور</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tool-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(44, 30, 59, 0.08);
+      max-width: 720px;
+      margin: 30px auto;
+    }
+    .upload-area {
+      border: 2px dashed #D9536E;
+      background: #FDF7F9;
+      border-radius: 14px;
+      padding: 35px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .upload-area:hover {
+      background: #F7EBEF;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    .meta-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #F0E4EC;
+    }
+    .meta-table td:first-child {
+      font-weight: bold;
+      color: #2C1E3B;
+      width: 42%;
+    }
+    .badge-warn {
+      background: #FEE2E2;
+      color: #B91C1C;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-safe {
+      background: #DCFCE7;
+      color: #15803D;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-container">
+    <header style="background-color: #F7EBEF; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-radius: 0 0 15px 15px;">
+      <a href="index.html" style="text-decoration: none; color: #D9536E; font-weight: bold;">← العودة للرئيسية</a>
+      <div class="logo" style="font-weight: bold; font-size: 20px; color: #2C1E3B;">AMAN</div>
+    </header>
+
+    <div class="tool-box">
+      <h2 style="color: #2C1E3B; text-align: center; margin-bottom: 8px;">🖼️ فحص وتنظيف البيانات الوصفية للصور قبل النشر</h2>
+      <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 25px;">
+        تفحص الأداة الصورة لاكتشاف وجود بيانات وصفية مخفية (مثل EXIF أو معلومات الكاميرا والموقع) وتزيلها بالكامل محلياً داخل متصفحك قبل نشر الصورة.
+      </p>
+
+      <div class="upload-area" onclick="document.getElementById('imageInput').click()">
+        <div style="font-size: 36px; margin-bottom: 10px;">📁</div>
+        <strong style="color: #2C1E3B;">اختر صورة لفحصها وتنظيفها (JPG, PNG, WebP)</strong>
+        <p style="font-size: 12px; color: #777; margin-top: 5px;">تتم المعالجة محلياً في المتصفح دون رفع الصورة إلى أي خادم</p>
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+      </div>
+
+      <div id="resultSection" style="display: none; margin-top: 25px;">
+        <h3 style="color: #2C1E3B; font-size: 16px;">نتيجة الفحص والتنظيف:</h3>
+        <table class="meta-table">
+          <tr>
+            <td>اسم الملف</td>
+            <td id="metaName">-</td>
+          </tr>
+          <tr>
+            <td>الأبعاد والحجم</td>
+            <td id="metaSize">-</td>
+          </tr>
+          <tr>
+            <td>فحص البيانات الوصفية (EXIF / Metadata)</td>
+            <td><span id="metaStatus" class="badge-warn">-</span></td>
+          </tr>
+          <tr>
+            <td>حالة النسخة النظيفة</td>
+            <td><span class="badge-safe">تمت إزالة البيانات الوصفية وتجهيز النسخة الآمنة ✓</span></td>
+          </tr>
+        </table>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <a id="downloadCleanBtn" class="btn-pink" style="display: inline-block; text-decoration: none; padding: 14px 28px; border-radius: 12px;">
+            ⬇️ تحميل الصورة النظيفة
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="cleanCanvas" style="display: none;"></canvas>
+
+  <script>
+    const imageInput = document.getElementById('imageInput');
+    const resultSection = document.getElementById('resultSection');
+    const cleanCanvas = document.getElementById('cleanCanvas');
+    const ctx = cleanCanvas.getContext('2d');
+
+    imageInput.addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const view = new DataView(event.target.result);
+        let hasExif = false;
+
+        if (view.byteLength >= 4 && view.getUint16(0, false) === 0xFFD8) {
+          let offset = 2;
+          while (offset + 4 < view.byteLength) {
+            const marker = view.getUint16(offset, false);
+            offset += 2;
+            if (marker === 0xFFE1) {
+              hasExif = true;
+              break;
+            }
+            if ((marker & 0xFF00) !== 0xFF00) break;
+            const segmentLength = view.getUint16(offset, false);
+            if (segmentLength < 2) break;
+            offset += segmentLength;
+          }
+        }
+
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          cleanCanvas.width = img.width;
+          cleanCanvas.height = img.height;
+          ctx.clearRect(0, 0, cleanCanvas.width, cleanCanvas.height);
+          ctx.drawImage(img, 0, 0);
+
+          const cleanDataUrl = cleanCanvas.toDataURL('image/jpeg', 0.92);
+          const downloadBtn = document.getElementById('downloadCleanBtn');
+          downloadBtn.href = cleanDataUrl;
+          downloadBtn.download = 'AMAN_Clean_' + file.name.replace(/\.[^/.]+$/, '') + '.jpg';
+
+          document.getElementById('metaName').textContent = file.name;
+          document.getElementById('metaSize').textContent = `${img.width} × ${img.height} px (${(file.size / 1024).toFixed(1)} KB)`;
+
+          const statusEl = document.getElementById('metaStatus');
+          if (hasExif) {
+            statusEl.textContent = 'تم العثور على ترويسة بيانات وصفية (EXIF) وتمت إزالتها';
+            statusEl.className = 'badge-warn';
+          } else {
+            statusEl.textContent = 'لم تُرصد ترويسة EXIF مباشرة وأُعيد توليد الصورة بنسخة نظيفة';
+            statusEl.className = 'badge-safe';
+          }
+
+          resultSection.style.display = 'block';
+          URL.revokeObjectURL(objectUrl);
+        };
+        img.src = objectUrl;
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  </script>
+</body>
+</html>

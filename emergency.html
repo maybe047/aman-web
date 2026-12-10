@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMAN | نظام الاستجابة المتقدمة للطوارئ السيبرانية</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tool-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 8px 25px rgba(44, 30, 59, 0.08);
+      max-width: 820px;
+      margin: 28px auto;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .field-label {
+      font-weight: 700;
+      color: #2C1E3B;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .incident-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #E5D4DF;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #2C1E3B;
+      background: #FDF7F9;
+      font-family: inherit;
+    }
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      background: #FDF7F9;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #F0E4EC;
+      margin-bottom: 20px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #2C1E3B;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .check-item input {
+      margin-top: 3px;
+      accent-color: #D9536E;
+    }
+    .plan-card {
+      background: #F9F5F8;
+      border-right: 5px solid #D9536E;
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 22px;
+    }
+    .severity-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .sev-high {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    .sev-med {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    .phase-box {
+      background: #fff;
+      border: 1px solid #EFE3EC;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-top: 14px;
+    }
+    .phase-box h4 {
+      margin: 0 0 10px 0;
+      color: #2C1E3B;
+      font-size: 15px;
+    }
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #F0E4EC;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #333;
+    }
+    .task-row:last-child {
+      border-bottom: none;
+    }
+    .task-row input[type="checkbox"] {
+      margin-top: 5px;
+      accent-color: #2C1E3B;
+      cursor: pointer;
+    }
+    .task-row.done span {
+      text-decoration: line-through;
+      color: #888;
+    }
+    .dont-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 16px;
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+    .official-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.85;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .sec-btn {
+      background: #2C1E3B;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sec-btn.outline {
+      background: #fff;
+      color: #2C1E3B;
+      border: 1.5px solid #2C1E3B;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-container">
+    <header style="background-color: #F7EBEF; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-radius: 0 0 15px 15px;">
+      <a href="index.html" style="text-decoration: none; color: #D9536E; font-weight: bold;">← العودة للرئيسية</a>
+      <div class="logo" style="font-weight: bold; font-size: 20px; color: #2C1E3B;">AMAN</div>
+    </header>
+
+    <div class="tool-box">
+      <h2 style="color: #2C1E3B; text-align: center; margin-bottom: 8px;">🚨 مولّد خطة الاستجابة المتقدمة للطوارئ السيبرانية</h2>
+      <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 22px;">
+        حدّد نوع الحادث والمنصة المتأثرة والظروف الحالية لتوليد خطة إنقاذ مقسّمة زمنياً مع قائمة متابعة تفاعلية وإمكانية حفظ الخطة.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label for="incidentType" class="field-label">1. نوع الحادث الأساسي:</label>
+          <select id="incidentType" class="incident-select">
+            <option value="clicked_link">فتح رابط مشبوه أو إدخال بيانات في صفحة مزيفة</option>
+            <option value="account_hacked">اختراق حساب أو محاولة السيطرة عليه</option>
+            <option value="blackmail">ابتزاز أو تهديد إلكتروني</option>
+            <option value="apk_installed">تثبيت ملف أو تطبيق مجهول (APK)</option>
+            <option value="financial_scam">احتيال مالي أو تسريب بيانات بطاقة / محفظة</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="platformType" class="field-label">2. المنصة أو البيئة المتأثرة:</label>
+          <select id="platformType" class="incident-select">
+            <option value="social">حساب تواصل اجتماعي (إنستغرام / فيسبوك / تيك توك)</option>
+            <option value="messenger">تطبيق مراسلة (واتساب / تيليغرام)</option>
+            <option value="email">البريد الإلكتروني الأساسي (Gmail / Outlook)</option>
+            <option value="device">الهاتف أو الجهاز بالكامل</option>
+            <option value="finance">بطاقة مصرفية أو محفظة إلكترونية</option>
+          </select>
+        </div>
+      </div>
+
+      <span class="field-label">3. تفاصيل إضافية تنطبق على حالتك الآن (اختياري لزيادة دقة الخطة):</span>
+      <div class="checks-grid">
+        <label class="check-item">
+          <input type="checkbox" id="ctxOtpShared">
+          <span>تم إرسال أو إدخال رمز تحقق (OTP) أو كلمة مرور</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="ctxCredChanged">
+          <span>تم تغيير كلمة المرور أو البريد أو رقم الاسترداد</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="ctxThreat">
+          <span>يوجد تهديد بنشر صور أو محادثات أو طلب أموال</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="ctxContactsMsg">
+          <span>يُحتمل إرسال رسائل أو روابط باسمي لجهات الاتصال</span>
+        </label>
+      </div>
+
+      <button type="button" onclick="buildAdvancedPlan()" class="btn-pink" style="width: 100%; padding: 14px; border-radius: 12px; font-size: 16px;">
+        توليد خطة الاستجابة المخصصة
+      </button>
+
+      <div id="planOutput" style="display: none;"></div>
+    </div>
+  </div>
+
+  <script>
+    let latestPlanText = "";
+
+    const baseIncidents = {
+      clicked_link: {
+        title: "خطة احتواء فتح رابط مشبوه أو صفحة تسجيل دخول مزيفة",
+        severity: "عالية الخطورة",
+        sevClass: "sev-high",
+        immediate: [
+          "أغلق صفحة الموقع المشبوه فوراً ولا تُعد إدخال أي بيانات أو رموز فيها.",
+          "إذا أدخلت كلمة مرور، فغيّرها فوراً من جهاز أو متصفح آخر غير المتأثر."
+        ],
+        recovery: [
+          "راجع جلسات الدخول النشطة (Active Sessions) في الحساب وانهِ أي جلسة أو جهاز لا تعرفه.",
+          "فعّل أو حدّث التحقق بخطوتين (2FA) وتأكد من سلامة البريد ورقم هاتف الاسترداد."
+        ],
+        evidence: [
+          "احفظ رابط الصفحة المشبوهة (URL) كما هو دون فتحه مجدداً ولقطة شاشة للرسالة التي أرسلته."
+        ],
+        avoid: "لا تعِد استخدام كلمة المرور التي أدخلتها في أي حساب آخر، ولا تفتح مرفقات أو روابط إضافية من نفس المصدر."
+      },
+      account_hacked: {
+        title: "خطة استعادة الحساب المخترق والسيطرة على الجلسات",
+        severity: "عالية الخطورة",
+        sevClass: "sev-high",
+        immediate: [
+          "ابدأ فوراً خطوات استعادة الحساب الرسمية عبر المنصة قبل أن يثبّت المهاجم بيانات استرداد جديدة.",
+          "أبلغ جهات الاتصال المقربة بأن الحساب قد يكون مخترقاً ولا يثقوا بأي طلبات مالية أو رموز منه."
+        ],
+        recovery: [
+          "افحص بريدك الإلكتروني المرتبط بالحساب وتأكد من عدم وجود قواعد إعادة توجيه (Forwarding) أو فلاتر تخفي رسائل الأمان.",
+          "أزل أي تطبيقات أو صلاحيات طرف ثالث (Connected Apps) غير معروفة، وفعّل التحقق بخطوتين."
+        ],
+        evidence: [
+          "وثّق إشعارات تغيير كلمة المرور أو البريد أو تسجيل الدخول من موقع غير معتاد مع التاريخ والوقت."
+        ],
+        avoid: "لا تدفع أي أموال لأشخاص يدّعون استرجاع الحسابات مقابل أجر؛ فمعظمها عمليات نصب تستهدف الضحايا."
+      },
+      blackmail: {
+        title: "خطة التعامل الآمن والقانوني مع الابتزاز والتهديد الإلكتروني",
+        severity: "حرجة — تتطلب توثيقاً فورياً",
+        sevClass: "sev-high",
+        immediate: [
+          "أوقف أي نقاش أو جدال أو محاولة إقناع مع المبتز فوراً.",
+          "ارفع مستوى الخصوصية في حساباتك: اجعل الحساب خاصاً (Private) وقيّد ظهور الصور وقائمة المتابعين أو الأصدقاء."
+        ],
+        recovery: [
+          "افحص إعدادات الرسائل والطلبات في حساباتك لمنع رسائل مجهولة جديدة، وراجع خصوصية حساباتك المرتبطة.",
+          "استعن بشخص بالغ وموثوق أو جهة رسمية مختصة لمتابعة الإجراءات بهدوء وسرية."
+        ],
+        evidence: [
+          "التقط لقطات شاشة واضحة للمحادثات، رابط حساب المبتز، اسم المستخدم أو المعرف الرقمي، وأي أرقام أو حسابات يطلب التحويل إليها."
+        ],
+        avoid: "لا تدفع أي مبلغ مالي مهما كان صغيراً، ولا ترسل صوراً أو معلومات إضافية تحت الضغط."
+      },
+      apk_installed: {
+        title: "خطة احتواء تثبيت ملف أو تطبيق مجهول (APK)",
+        severity: "عالية الخطورة — خطر صلاحيات الجهاز",
+        sevClass: "sev-high",
+        immediate: [
+          "أوقف الاتصال بالشبكة (Wi-Fi وبيانات الهاتف) فوراً لتقليل أي نشاط اتصال خلفي غير مصرح به.",
+          "تجنب فتح أي تطبيقات مصرفية أو محافظ إلكترونية أو إدخال كلمات مرور حساسة من هذا الجهاز حالياً."
+        ],
+        recovery: [
+          "راجع صلاحيات التطبيقات المثبتة مؤخراً وألغِ تفعيل التطبيق من صلاحيات إدارة الجهاز (Device Admin) أو إمكانية الوصول (Accessibility) إن وُجدت.",
+          "احذف التطبيق المشبوه؛ وإذا استمر السلوك غير الطبيعي فاستخدم الوضع الآمن أو إعادة ضبط المصنع بعد حفظ البيانات الضرورية الآمنة، ثم غيّر كلمات المرور من جهاز سليم."
+        ],
+        evidence: [
+          "احتفظ باسم ملف APK ومصدر وصوله (رقم المرسل أو الرابط أو القناة) لتقديمه عند الحاجة."
+        ],
+        avoid: "لا تمنح صلاحيات الوصول للرسائل أو الإشعارات أو الشاشة لأي تطبيق خارج المتاجر الرسمية الموثوقة."
+      },
+      financial_scam: {
+        title: "خطة الطوارئ المالية وحماية البطاقات والمحافظ الإلكترونية",
+        severity: "حرجة — أولوية قصوى",
+        sevClass: "sev-high",
+        immediate: [
+          "جمّد أو أوقف البطاقة أو المحفظة المتأثرة فوراً عبر التطبيق الرسمي أو مركز خدمة العملاء للمصرف/المزوّد.",
+          "سجّل أي عمليات سحب أو خصم أو طلبات تحقق غير مصرح بها لحظة بلحظة."
+        ],
+        recovery: [
+          "غيّر رمز الدخول وكلمة المرور المرتبطة بالحساب المالي والبريد الإلكتروني ورقم الهاتف المربوط.",
+          "راجع كشف العمليات أو سجل التحويلات وقدّم طلب اعتراض رسمي على العمليات غير المصرح بها."
+        ],
+        evidence: [
+          "احتفظ بلقطات شاشة للعمليات، أرقام المراجع أو الحوالات، والرسائل أو الروابط المرتبطة بالحادثة."
+        ],
+        avoid: "لا تشارك رمز البطاقة أو رمز الأمان (CVV) أو رمز التحقق (OTP) مع أي شخص يدّعي أنه موظف دعم أو مصرف."
+      }
+    };
+
+    const platformNotes = {
+      social: "من إعدادات الأمان في حساب التواصل الاجتماعي: راجع (Login Activity / الأجهزة النشطة) وأنهِ الجلسات المشبوهة، وفعّل Two-Factor Authentication.",
+      messenger: "في تطبيق المراسلة: تحقق من (Linked Devices / الأجهزة المرتبطة) واحذف أي جلسة غريبة، وفعّل قفل التطبيق أو التحقق بخطوتين إن كان متاحاً.",
+      email: "البريد الإلكتروني هو مفتاح استعادة بقية الحسابات: تأكد من عدم تغيير بريد أو رقم الاسترداد، وافحص سجل النشاط (Recent Security Activity).",
+      device: "على مستوى الجهاز: تحقق من التحديثات الأمنية، التطبيقات المثبتة حديثاً، وشبكة Wi-Fi المستخدمة، وابتعد عن الشبكات العامة غير الموثوقة.",
+      finance: "للحسابات المالية: اعتمد على القنوات الرسمية المعتمدة فقط، وفعّل تنبيهات العمليات الفورية لتتبع أي حركة غير معتادة."
+    };
+
+    function buildAdvancedPlan() {
+      const incidentKey = document.getElementById("incidentType").value;
+      const platformKey = document.getElementById("platformType").value;
+      const otpShared = document.getElementById("ctxOtpShared").checked;
+      const credChanged = document.getElementById("ctxCredChanged").checked;
+      const hasThreat = document.getElementById("ctxThreat").checked;
+      const contactsMsg = document.getElementById("ctxContactsMsg").checked;
+
+      const base = baseIncidents[incidentKey];
+      const immediateList = [...base.immediate];
+      const recoveryList = [...base.recovery, platformNotes[platformKey]];
+      const evidenceList = [...base.evidence];
+      const avoidList = [base.avoid];
+
+      if (otpShared) {
+        immediateList.unshift("تمت مشاركة رمز تحقق أو كلمة مرور: بادر فوراً بتغيير كلمة المرور وإنهاء الجلسات النشطة لأن الرمز قد يُستخدم لتسجيل الدخول.");
+      }
+      if (credChanged) {
+        recoveryList.unshift("تم تغيير بيانات الدخول: استخدم مسار الاسترداد الرسمي للمنصة فوراً وتواصل مع الدعم الرسمي للمنصة مع إثبات ملكية الحساب.");
+      }
+      if (hasThreat) {
+        evidenceList.unshift("بما أن هناك تهديداً أو ابتزازاً: وثّق كل رسالة تهديد ورابط ومعلومة تواصل قبل أي حظر، وتجنب إتلاف الأدلة.");
+        avoidList.unshift("لا تستجب للتهديد أو الدفع المالي؛ فالدفع لا يمنع الاستغلال ويزيد من ضغط المبتز.");
+      }
+      if (contactsMsg) {
+        immediateList.unshift("نبّه جهات اتصالك فوراً عبر قناة آمنة أخرى بعدم فتح أي روابط أو تحويل أموال أو إرسال رموز قد تصل باسمك.");
+      }
+
+      const renderTasks = (items, prefix) => items.map((txt, idx) => {
+        const id = `${prefix}_${idx}`;
+        return `
+          <li class="task-row" id="row_${id}">
+            <input type="checkbox" id="${id}" onchange="toggleDone('${id}')">
+            <label for="${id}" style="cursor:pointer; flex:1;"><span>${txt}</span></label>
+          </li>
+        `;
+      }).join("");
+
+      const output = document.getElementById("planOutput");
+      output.innerHTML = `
+        <div class="plan-card">
+          <span class="severity-badge ${base.sevClass}">${base.severity}</span>
+          <h3 style="margin: 4px 0 6px 0; color: #2C1E3B;">${base.title}</h3>
+          <p style="margin: 0 0 12px 0; font-size: 13.5px; color: #555;">
+            يمكنك وضع علامة صح أمام كل خطوة تنجزها لمتابعة تقدمك أثناء التعامل مع الموقف.
+          </p>
+
+          <div class="phase-box">
+            <h4>⚡ المرحلة 1: احتواء فوري (الدقائق الأولى)</h4>
+            <ul class="task-list">${renderTasks(immediateList, "imm")}</ul>
+          </div>
+
+          <div class="phase-box">
+            <h4>🛡️ المرحلة 2: استعادة السيطرة والتأمين</h4>
+            <ul class="task-list">${renderTasks(recoveryList, "rec")}</ul>
+          </div>
+
+          <div class="phase-box">
+            <h4>🗂️ المرحلة 3: توثيق الأدلة الرقمية</h4>
+            <ul class="task-list">${renderTasks(evidenceList, "evd")}</ul>
+          </div>
+
+          <div class="dont-box">
+            <strong>🚫 إجراءات يُنصح بتجنبها فوراً:</strong>
+            <ul style="margin: 6px 0 0 0; padding-right: 18px;">
+              ${avoidList.map(a => `<li>${a}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="official-box">
+            <strong>📞 قنوات الإبلاغ والطوارئ الرسمية (العراق):</strong><br>
+            • مديرية مكافحة الابتزاز الإلكتروني / وزارة الداخلية: <strong>131</strong> (والطوارئ <strong>911</strong>).<br>
+            • جهاز الأمن الوطني العراقي: <strong>الخط الساخن المجاني 131</strong>.<br>
+            • يُفضّل الاحتفاظ بلقطات الشاشة والروابط والمعرفات لتقديمها عند مراجعة الجهات المختصة.
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="sec-btn" onclick="copyPlanText()">📋 نسخ الخطة</button>
+            <button type="button" class="sec-btn outline" onclick="downloadPlanFile()">⬇️ تحميل الخطة (.txt)</button>
+          </div>
+          <div id="copyFeedback" style="display:none; margin-top:8px; font-size:13px; color:#15803D; font-weight:600;">
+            تم نسخ خطة الاستجابة إلى الحافظة.
+          </div>
+        </div>
+      `;
+
+      latestPlanText = [
+        base.title,
+        "التصنيف: " + base.severity,
+        "",
+        "--- المرحلة 1: احتواء فوري ---",
+        ...immediateList.map((x, i) => `${i + 1}. ${x}`),
+        "",
+        "--- المرحلة 2: استعادة السيطرة والتأمين ---",
+        ...recoveryList.map((x, i) => `${i + 1}. ${x}`),
+        "",
+        "--- المرحلة 3: توثيق الأدلة ---",
+        ...evidenceList.map((x, i) => `${i + 1}. ${x}`),
+        "",
+        "--- ما يجب تجنبه ---",
+        ...avoidList.map(x => `- ${x}`),
+        "",
+        "قنوات الإبلاغ والطوارئ الرسمية (العراق): مديرية مكافحة الابتزاز الإلكتروني / وزارة الداخلية (131 ، الطوارئ 911) - جهاز الأمن الوطني العراقي (الخط الساخن المجاني 131)."
+      ].join("\n");
+
+      output.style.display = "block";
+    }
+
+    function toggleDone(id) {
+      const cb = document.getElementById(id);
+      const row = document.getElementById("row_" + id);
+      if (cb && row) {
+        row.classList.toggle("done", cb.checked);
+      }
+    }
+
+    function copyPlanText() {
+      if (!latestPlanText) return;
+      navigator.clipboard.writeText(latestPlanText).then(() => {
+        const fb = document.getElementById("copyFeedback");
+        if (fb) {
+          fb.style.display = "block";
+          setTimeout(() => { fb.style.display = "none"; }, 2500);
+        }
+      });
+    }
+
+    function downloadPlanFile() {
+      if (!latestPlanText) return;
+      const blob = new Blob([latestPlanText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "AMAN_Emergency_Plan.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
